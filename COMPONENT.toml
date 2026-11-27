@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-mailspring"
+version = "0.1.0"
+category = "email"
+description = "Mailspring email client integration for SigmaOS"

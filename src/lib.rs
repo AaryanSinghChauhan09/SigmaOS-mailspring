@@ -80,4 +80,56 @@ mod tests {
         // Assert
         assert!(matches!(result, Err(MailspringError::InvalidEmail(_))));
     }
+
+    #[test]
+    fn test_thread_default_state_aaa() {
+        // Arrange / Act
+        let t = MailThread::new("t1", "Subject");
+        // Assert
+        assert!(t.unread);
+        assert!(!t.starred);
+    }
+
+    #[test]
+    fn test_mark_read_clears_unread_flag_aaa() {
+        // Arrange
+        let mut t = MailThread::new("t2", "S");
+        // Act
+        t.mark_read();
+        // Assert
+        assert!(!t.unread);
+    }
+
+    #[test]
+    fn test_unread_count_tracks_multiple_threads_aaa() {
+        // Arrange
+        let mut mgr = MailspringManager::new();
+        mgr.add_thread(MailThread::new("t1", "S1"));
+        let mut read = MailThread::new("t2", "S2");
+        read.mark_read();
+        mgr.add_thread(read);
+        // Act / Assert
+        assert_eq!(mgr.unread_count(), 1);
+    }
+
+    #[test]
+    fn test_identity_email_preserved_aaa() {
+        // Arrange / Act
+        let i = MailIdentity::new("work", "Alice", "alice@corp.com").unwrap();
+        // Assert
+        assert_eq!(i.email, "alice@corp.com");
+        assert_eq!(i.name, "Alice");
+    }
+
+    #[test]
+    fn test_starred_filter_after_starring_aaa() {
+        // Arrange
+        let mut mgr = MailspringManager::new();
+        let mut t = MailThread::new("t3", "Important");
+        t.star();
+        mgr.add_thread(t);
+        // Act / Assert
+        assert_eq!(mgr.starred_threads().len(), 1);
+    }
+
 }

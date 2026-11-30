@@ -1,42 +1,88 @@
 #![forbid(unsafe_code)]
 //! SigmaOS Mailspring integration: email identity and thread management.
-use thiserror::Error;
 use serde::{Deserialize, Serialize};
+use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum MailspringError {
-    #[error("identity not found: {0}")] IdentityNotFound(String),
-    #[error("invalid email: {0}")] InvalidEmail(String),
+    #[error("identity not found: {0}")]
+    IdentityNotFound(String),
+    #[error("invalid email: {0}")]
+    InvalidEmail(String),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct MailIdentity { pub id: String, pub name: String, pub email: String }
+pub struct MailIdentity {
+    pub id: String,
+    pub name: String,
+    pub email: String,
+}
 impl MailIdentity {
     pub fn new(id: &str, name: &str, email: &str) -> Result<Self, MailspringError> {
-        if !email.contains('@') { return Err(MailspringError::InvalidEmail(email.into())); }
-        Ok(Self { id: id.into(), name: name.into(), email: email.into() })
+        if !email.contains('@') {
+            return Err(MailspringError::InvalidEmail(email.into()));
+        }
+        Ok(Self {
+            id: id.into(),
+            name: name.into(),
+            email: email.into(),
+        })
     }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct MailThread { pub id: String, pub subject: String, pub unread: bool, pub starred: bool }
+pub struct MailThread {
+    pub id: String,
+    pub subject: String,
+    pub unread: bool,
+    pub starred: bool,
+}
 impl MailThread {
     pub fn new(id: &str, subject: &str) -> Self {
-        Self { id: id.into(), subject: subject.into(), unread: true, starred: false }
+        Self {
+            id: id.into(),
+            subject: subject.into(),
+            unread: true,
+            starred: false,
+        }
     }
-    pub fn mark_read(&mut self) { self.unread = false; }
-    pub fn star(&mut self) { self.starred = true; }
+    pub fn mark_read(&mut self) {
+        self.unread = false;
+    }
+    pub fn star(&mut self) {
+        self.starred = true;
+    }
 }
 
-pub struct MailspringManager { identities: Vec<MailIdentity>, threads: Vec<MailThread> }
-impl MailspringManager {
-    pub fn new() -> Self { Self { identities: vec![], threads: vec![] } }
-    pub fn add_identity(&mut self, i: MailIdentity) { self.identities.push(i); }
-    pub fn add_thread(&mut self, t: MailThread) { self.threads.push(t); }
-    pub fn unread_count(&self) -> usize { self.threads.iter().filter(|t| t.unread).count() }
-    pub fn starred_threads(&self) -> Vec<&MailThread> { self.threads.iter().filter(|t| t.starred).collect() }
+pub struct MailspringManager {
+    identities: Vec<MailIdentity>,
+    threads: Vec<MailThread>,
 }
-impl Default for MailspringManager { fn default() -> Self { Self::new() } }
+impl MailspringManager {
+    pub fn new() -> Self {
+        Self {
+            identities: vec![],
+            threads: vec![],
+        }
+    }
+    pub fn add_identity(&mut self, i: MailIdentity) {
+        self.identities.push(i);
+    }
+    pub fn add_thread(&mut self, t: MailThread) {
+        self.threads.push(t);
+    }
+    pub fn unread_count(&self) -> usize {
+        self.threads.iter().filter(|t| t.unread).count()
+    }
+    pub fn starred_threads(&self) -> Vec<&MailThread> {
+        self.threads.iter().filter(|t| t.starred).collect()
+    }
+}
+impl Default for MailspringManager {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 #[cfg(test)]
 mod tests {
@@ -131,5 +177,4 @@ mod tests {
         // Act / Assert
         assert_eq!(mgr.starred_threads().len(), 1);
     }
-
 }

@@ -1,6 +1,6 @@
 ---
 name: sigmaos-mailspring-maintenance
-description: Maintain SigmaOS-mailspring (system): Mailspring email client integration for SigmaOS
+description: "Maintain SigmaOS-mailspring (system): Mailspring email client integration for SigmaOS"
 ---
 
 # SigmaOS-mailspring Maintenance & Parity Skill

@@ -15,4 +15,4 @@ GPL-3.0-or-later
 
 Related SigmaOS **email** repositories:
 
-- [SigmaOS-thunderbird](../SigmaOS-thunderbird/README.md) — Thunderbird email client integration for SigmaOS
+- [SigmaOS-thunderbird](https://github.com/AaryanSinghChauhan09/SigmaOS-thunderbird) — Thunderbird email client integration for SigmaOS

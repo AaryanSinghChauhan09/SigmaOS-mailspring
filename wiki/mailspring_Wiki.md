@@ -6,7 +6,7 @@ Mailspring email client integration for SigmaOS
 
 SigmaOS-mailspring is a SigmaOS component. **Category:** email
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-mailspring`
 
 **Depends on:** (none)
 

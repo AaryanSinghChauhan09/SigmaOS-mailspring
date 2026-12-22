@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "email"
 description = "Mailspring email client integration for SigmaOS"
 
+[contract]
+provides = ["sigmaos-mailspring"]
+depends_on = []
+
 [maturity]
 status = "implemented"
